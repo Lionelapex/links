@@ -1,0 +1,69 @@
+@font-face { font-family: Pixel; src: url(assets/pixel.ttf) format("truetype"); font-display: swap; }
+@font-face { font-family: Outfit; src: url(assets/outfit.ttf) format("truetype"); font-weight: 100 900; font-display: swap; }
+
+:root { --ink: #102b49; --soft: #3d5670; --blue: #0065ef; --blue-dark: #004aa9; --line: #c4dcf0; --page: #eef7ff; }
+* { box-sizing: border-box; }
+html { background: var(--page); }
+body { margin: 0; font: 400 17px/1.45 Outfit, "Trebuchet MS", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { width: min(600px, 100% - 40px); margin-inline: auto; }
+
+header { background: #4bb2f7; }
+.intro { padding-top: 28px; }
+h1 { font: 400 clamp(25px, 7.4vw, 42px)/1.1 Pixel, monospace; letter-spacing: -1px; }
+h1 span { display: block; color: #fff; text-shadow: 2px 2px 0 var(--ink), -2px -2px 0 var(--ink), 2px -2px 0 var(--ink), -2px 2px 0 var(--ink), 0 4px 0 var(--ink); margin-top: 4px; }
+.intro p { margin-top: 14px; font-weight: 500; max-width: 34ch; }
+
+/* The scene is sized by its height, so the character always stands on the grass. */
+.scene { --h: 190px; position: relative; height: var(--h); margin-top: 6px; overflow: hidden;
+  background: url(assets/landscape.webp) 0 100% / auto 100% no-repeat; }
+.scene::before { content: ""; position: absolute; inset: 0 0 auto; height: 18%; background: linear-gradient(#4bb2f7, transparent); }
+.sprite { position: absolute; image-rendering: pixelated; background-repeat: no-repeat; background-position: 0 0; }
+.me { width: calc(var(--h) * .3); aspect-ratio: 116 / 194; left: calc(var(--h) * .42); bottom: 17%;
+  background-image: url(assets/character-wave.webp); background-size: 1700% 100%; animation: me 2s steps(17) .5s 2; }
+.dog { width: calc(var(--h) * .22); aspect-ratio: 112 / 124; left: calc(var(--h) * .67); bottom: 17%;
+  background-image: url(assets/dog-happy.webp); background-size: 1600% 100%; animation: dog 1.6s steps(16) .5s 3; }
+@keyframes me { to { background-position: 106.25% 0; } }
+@keyframes dog { to { background-position: 106.6667% 0; } }
+
+main { padding: 28px 0 56px; }
+section + section { margin-top: 40px; }
+h2 { font: 400 19px/1.2 Pixel, monospace; margin-bottom: 14px; }
+h2 + p { margin: -4px 0 14px; color: var(--soft); }
+strong { display: block; font-weight: 700; font-size: 18px; }
+
+.button { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; padding: 11px 18px 12px;
+  background: #fff; border-radius: 6px; box-shadow: 0 4px 0 var(--line); line-height: 1.35; color: var(--soft);
+  transition: transform .12s, box-shadow .12s; }
+.button strong { color: var(--ink); }
+.button + .button { margin-top: 14px; }
+.button:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--line); }
+.button:active { transform: translateY(4px); box-shadow: 0 0 0 var(--line); }
+.primary { background: var(--blue); color: #fff; box-shadow: 0 4px 0 var(--blue-dark); }
+.primary strong { color: #fff; }
+.primary:hover { box-shadow: 0 6px 0 var(--blue-dark); }
+.primary:active { box-shadow: 0 0 0 var(--blue-dark); }
+.button i { flex: none; width: 10px; height: 10px; border: solid currentColor; border-width: 3px 3px 0 0; transform: rotate(45deg); }
+
+.rows { list-style: none; border-top: 2px solid var(--line); }
+.rows a { display: block; padding: 12px 0; border-bottom: 2px solid var(--line); color: var(--soft); }
+.rows strong { color: var(--blue-dark); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .15s; }
+.rows a:hover strong { text-decoration-color: currentColor; }
+
+.facts div { display: grid; grid-template-columns: 118px 1fr; gap: 14px; padding: 7px 0; }
+.facts dt { font-weight: 700; }
+.facts dd { color: var(--soft); }
+
+@media (min-width: 640px) {
+  .intro { padding-top: 44px; }
+  .intro p { max-width: none; }
+  .scene { --h: 260px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pair .button + .button { margin-top: 0; }
+}
+/* Wide enough that the artwork no longer fills the width at a fixed height. */
+@media (min-width: 775px) { .scene { --h: min(33.6vw, 420px); background-size: cover; } }
+@media (prefers-reduced-motion: reduce) { .sprite { animation: none; } .button, .rows strong { transition: none; } }
+.nowrap { white-space: nowrap; }
